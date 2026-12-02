@@ -8,7 +8,7 @@ SITE_PASSWORD = "sitedev32" #If you found this it's ok to acess the site, this i
 
 
 def is_allowed():
-    if request.remote_addr in ("127.0.0.1", "::1"):
+    if request.remote_addr in ("127.0.0.1", "::1") and "CF-Connecting-IP" not in request.headers:
         return True
     return request.cookies.get("unlocked") == "1"
 
