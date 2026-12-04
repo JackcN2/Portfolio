@@ -22,7 +22,13 @@
   <table>
     <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
     {% for r in rows %}
-    <tr>{% for c in columns %}<td>{{ r.get(c, "") }}</td>{% endfor %}</tr>
+    <tr>{% for c in columns %}
+      {% if c == "country" %}
+      <td>{{ r.get(c, "")|flag }} {{ r.get(c, "") }}</td>
+      {% else %}
+      <td>{{ r.get(c, "") }}</td>
+      {% endif %}
+    {% endfor %}</tr>
     {% endfor %}
   </table>
 </body>

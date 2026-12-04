@@ -43,6 +43,13 @@ COLUMNS = [
 ]
 
 
+@app.template_filter("flag")
+def flag(code):
+    code = (code or "").strip().upper()
+    if len(code) != 2 or not code.isascii() or not code.isalpha() or code == "XX":
+        return ""
+    return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in code)
+
 def client_ip():
     return request.headers.get("CF-Connecting-IP") or request.remote_addr or ""
 
