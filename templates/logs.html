@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Visit logs</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    table { border-collapse: collapse; font-size: 13px; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; vertical-align: top; }
+    th { background: #eee; position: sticky; top: 0; }
+    td { word-break: break-word; max-width: 340px; }
+    .logout { float: right; }
+  </style>
+</head>
+<body>
+  <form class="logout" method="post" action="{{ url_for('logs_logout') }}">
+    <button type="submit">Log out</button>
+  </form>
+  <h3>Most recent {{ rows|length }} visits (newest first)</h3>
+  <table>
+    <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+    {% for r in rows %}
+    <tr>{% for c in columns %}<td>{{ r.get(c, "") }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
